@@ -1,0 +1,11 @@
+using Newtonsoft.Json;
+
+namespace PaymentProviders.Api.Square.Models;
+
+/// <summary>Describes when the loyalty program expires.</summary>
+public class LoyaltyProgramExpirationPolicy
+{
+    /// <summary>The number of months before points expire, in <c>P[n]M</c> RFC 3339 duration format. For example, a value of <c>P12M</c> represents a duration of 12 months. Points are valid through the last day of the month in which they are scheduled to expire. For example, with a <c>P12M</c> duration, points earned on July 6, 2020 expire on August 1, 2021.</summary>
+    [JsonProperty("expiration_duration")]
+    public string? ExpirationDuration { get; set; }
+}

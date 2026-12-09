@@ -1,0 +1,9 @@
+namespace PaymentProviders.Api.Square.Models;
+
+/// <summary>The type of payout: “BATCH” or “SIMPLE”. BATCH payouts include a list of payout entries that can be considered settled. SIMPLE payouts do not have any payout entries associated with them and will show up as one of the payout entries in a future BATCH payout.</summary>
+public static class PayoutType
+{
+    public const string Batch = "BATCH";
+
+    public const string Simple = "SIMPLE";
+}

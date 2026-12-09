@@ -1,0 +1,19 @@
+using Newtonsoft.Json;
+
+namespace PaymentProviders.Api.Square.Models;
+
+/// <summary>Represents the rule of conversion between a stockable CatalogItemVariation and a non-stockable sell-by or receive-by <c>CatalogItemVariation</c> that share the same underlying stock.</summary>
+public class CatalogStockConversion
+{
+    /// <summary>References to the stockable CatalogItemVariation for this stock conversion. Selling, receiving or recounting the non-stockable <c>CatalogItemVariation</c> defined with a stock conversion results in adjustments of this stockable <c>CatalogItemVariation</c>. This immutable field must reference a stockable <c>CatalogItemVariation</c> that shares the parent CatalogItem of the converted <c>CatalogItemVariation.</c></summary>
+    [JsonProperty("stockable_item_variation_id")]
+    public string? StockableItemVariationId { get; set; }
+
+    /// <summary>The quantity of the stockable item variation (as identified by <c>stockable_item_variation_id</c>) equivalent to the non-stockable item variation quantity (as specified in <c>nonstockable_quantity</c>) as defined by this stock conversion. It accepts a decimal number in a string format that can take up to 10 digits before the decimal point and up to 5 digits after the decimal point.</summary>
+    [JsonProperty("stockable_quantity")]
+    public string? StockableQuantity { get; set; }
+
+    /// <summary>The converted equivalent quantity of the non-stockable CatalogItemVariation in its measurement unit. The <c>stockable_quantity</c> value and this <c>nonstockable_quantity</c> value together define the conversion ratio between stockable item variation and the non-stockable item variation. It accepts a decimal number in a string format that can take up to 10 digits before the decimal point and up to 5 digits after the decimal point.</summary>
+    [JsonProperty("nonstockable_quantity")]
+    public string? NonstockableQuantity { get; set; }
+}

@@ -1,0 +1,19 @@
+using Newtonsoft.Json;
+
+namespace PaymentProviders.Api.Square.Models;
+
+/// <summary>Represents the mapping that associates a loyalty account with a buyer. Currently, a loyalty account can only be mapped to a buyer by phone number. For more information, see Loyalty Overview.</summary>
+public class LoyaltyAccountMapping
+{
+    /// <summary>The Square-assigned ID of the mapping.</summary>
+    [JsonProperty("id")]
+    public string? Id { get; set; }
+
+    /// <summary>The timestamp when the mapping was created, in RFC 3339 format.</summary>
+    [JsonProperty("created_at")]
+    public string? CreatedAt { get; set; }
+
+    /// <summary>The phone number of the buyer, in E.164 format. For example, "+14155551111".</summary>
+    [JsonProperty("phone_number")]
+    public string? PhoneNumber { get; set; }
+}
