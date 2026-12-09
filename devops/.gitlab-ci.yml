@@ -82,6 +82,8 @@ unit-tests:
 
 integration-tests:
   stage: build
+  # Square rejects traffic from Ukraine, so these jobs need a runner outside it.
+  tags: [de]
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   # The tests share one Square sandbox account, so pipelines take turns.
@@ -113,6 +115,8 @@ integration-tests:
 
 coverage:
   stage: report
+  # Square rejects traffic from Ukraine, so these jobs need a runner outside it.
+  tags: [de]
   rules:
     - if: $CI_PIPELINE_SOURCE == "trigger" && $RELEASE_DEPLOY == "true"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
