@@ -39,7 +39,7 @@ public class CustomAttributesTests : TestsBase
 			})));
 			Ok(await attributes.BulkDeleteAsync(Body<BulkDeleteLocationCustomAttributesRequest>(new
 			{
-				values = new Dictionary<string, object> { ["one"] = new { location_id = location, key } }
+				values = new Dictionary<string, object> { [location] = new { key } }
 			})));
 		}
 		finally
@@ -70,7 +70,7 @@ public class CustomAttributesTests : TestsBase
 			})));
 			Ok(await attributes.BulkDeleteAsync(Body<BulkDeleteMerchantCustomAttributesRequest>(new
 			{
-				values = new Dictionary<string, object> { ["one"] = new { merchant_id = merchant, key } }
+				values = new Dictionary<string, object> { [merchant] = new { key } }
 			})));
 		}
 		finally
