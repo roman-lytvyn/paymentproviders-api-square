@@ -8,4 +8,8 @@ public class BulkDeleteMerchantCustomAttributesRequestMerchantCustomAttributeDel
     /// <summary>The key of the associated custom attribute definition. Represented as a qualified key if the requesting app is not the definition owner.</summary>
     [JsonProperty("key")]
     public string? Key { get; set; }
+
+    /// <summary>The ID of the target merchant.</summary>
+    [JsonProperty("merchant_id")]
+    public string? MerchantId { get; set; }
 }
