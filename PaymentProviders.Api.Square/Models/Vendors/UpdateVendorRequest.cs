@@ -12,4 +12,8 @@ public class UpdateVendorRequest
     /// <summary>The specified Vendor to be updated.</summary>
     [JsonProperty("vendor")]
     public Vendor? Vendor { get; set; }
+
+    /// <summary>The ID of the vendor to update.</summary>
+    [JsonProperty("vendor_id")]
+    public string? VendorId { get; set; }
 }
