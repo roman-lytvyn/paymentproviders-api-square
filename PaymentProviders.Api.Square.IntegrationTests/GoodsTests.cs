@@ -25,7 +25,7 @@ public class GoodsTests : TestsBase
 		Ok(await vendors.BulkRetrieveAsync(Body<BulkRetrieveVendorsRequest>(new { vendor_ids = new[] { id, bulk } })));
 		Ok(await vendors.BulkUpdateAsync(Body<BulkUpdateVendorsRequest>(new
 		{
-			vendors = new Dictionary<string, object> { [bulk] = new { idempotency_key = Key(), vendor_id = bulk, vendor = new { id = bulk, version = (int)created.SelectToken("responses.*.vendor.version")!, status = VendorStatus.Inactive } } }
+			vendors = new Dictionary<string, object> { [bulk] = new { idempotency_key = Key(), vendor = new { id = bulk, version = (int)created.SelectToken("responses.*.vendor.version")!, status = VendorStatus.Inactive } } }
 		})));
 	}
 
