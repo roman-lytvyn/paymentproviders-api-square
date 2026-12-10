@@ -58,6 +58,7 @@ public static class SandboxLimits
 		["GET /v2/channels/{channelId}"] = "The sandbox does not serve channels.",
 		["GET /v2/devices/{deviceId}"] = "Needs a physical Square device.",
 		["POST /v2/gift-cards/from-nonce"] = "Needs a nonce a buyer gets from the Web Payments SDK.",
+		["POST /v2/inventory/adjustment-reasons/create"] = "A seller can have at most ten custom adjustment reasons, and deleted ones still count.",
 		["PUT /v2/inventory/adjustments/update"] = "Needs a paid Square subscription.",
 		["GET /v2/sites"] = "A sandbox seller has no Square Online sites.",
 		["GET /v2/sites/{siteId}/snippet"] = "A sandbox seller has no Square Online sites.",
