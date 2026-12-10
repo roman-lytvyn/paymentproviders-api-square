@@ -59,8 +59,6 @@ public static class SandboxLimits
 		["GET /v2/devices/{deviceId}"] = "Needs a physical Square device.",
 		["POST /v2/gift-cards/from-nonce"] = "Needs a nonce a buyer gets from the Web Payments SDK.",
 		["PUT /v2/inventory/adjustments/update"] = "Needs a paid Square subscription.",
-		["GET /v2/payouts/{payoutId}"] = "The sandbox seller has no payouts.",
-		["GET /v2/payouts/{payoutId}/payout-entries"] = "The sandbox seller has no payouts.",
 		["GET /v2/sites"] = "A sandbox seller has no Square Online sites.",
 		["GET /v2/sites/{siteId}/snippet"] = "A sandbox seller has no Square Online sites.",
 		["POST /v2/sites/{siteId}/snippet"] = "A sandbox seller has no Square Online sites.",

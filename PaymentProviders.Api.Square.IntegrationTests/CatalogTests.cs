@@ -105,15 +105,21 @@ public class CatalogTests : TestsBase
 		var inventory = Client.Inventory;
 		var listed = Json(Ok(await inventory.ListAdjustmentReasonsAsync()));
 		var existing = listed.SelectTokens("adjustment_reasons[?(@.id.type == 'CUSTOM')]").FirstOrDefault();
-		var id = existing != null
-			? existing["id"]!.ToObject<Dictionary<string, string>>()!
-			: Json(await inventory.CreateAdjustmentReasonAsync(Body<CreateInventoryAdjustmentReasonRequest>(new
-			{
-				idempotency_key = Key(),
-				adjustment_reason = new { id = new { type = InventoryAdjustmentReasonIdType.Custom }, name = Unique("reason"), direction = InventoryAdjustmentReasonDirection.Decrease }
-			}))).SelectToken("adjustment_reason.id")!.ToObject<Dictionary<string, string>>()!;
-		if ((bool?)existing?["is_deleted"] == true)
-			Ok(await inventory.RestoreAdjustmentReasonAsync(Body<RestoreInventoryAdjustmentReasonRequest>(new { reason_id = id })));
+		var request = Body<CreateInventoryAdjustmentReasonRequest>(new
+		{
+			idempotency_key = Key(),
+			adjustment_reason = new { id = new { type = InventoryAdjustmentReasonIdType.Custom }, name = Unique("reason"), direction = InventoryAdjustmentReasonDirection.Decrease }
+		});
+		var id = existing == null
+			? Json(Ok(await inventory.CreateAdjustmentReasonAsync(request))).SelectToken("adjustment_reason.id")!.ToObject<Dictionary<string, string>>()!
+			: existing["id"]!.ToObject<Dictionary<string, string>>()!;
+		if (existing != null)
+		{
+			var created = await inventory.CreateAdjustmentReasonAsync(request);
+			Assert.That(created.IsSuccess || created.StatusCode == HttpStatusCode.BadRequest, Describe(created));
+			if ((bool?)existing["is_deleted"] == true)
+				Ok(await inventory.RestoreAdjustmentReasonAsync(Body<RestoreInventoryAdjustmentReasonRequest>(new { reason_id = id })));
+		}
 
 		Ok(await inventory.RetrieveAdjustmentReasonAsync(Body<RetrieveInventoryAdjustmentReasonRequest>(new { reason_id = id })));
 		Ok(await inventory.UpdateAdjustmentReasonAsync(Body<UpdateInventoryAdjustmentReasonRequest>(new { reason_id = id, adjustment_reason = new { id, name = Unique("renamed"), direction = InventoryAdjustmentReasonDirection.Decrease } })));
