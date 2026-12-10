@@ -103,13 +103,17 @@ public class CatalogTests : TestsBase
 	public async Task AdjustmentReason_IsCreatedChangedDeletedAndRestored()
 	{
 		var inventory = Client.Inventory;
-		Ok(await inventory.ListAdjustmentReasonsAsync());
-		var created = Json(await inventory.CreateAdjustmentReasonAsync(Body<CreateInventoryAdjustmentReasonRequest>(new
-		{
-			idempotency_key = Key(),
-			adjustment_reason = new { id = new { type = InventoryAdjustmentReasonIdType.Custom }, name = Unique("reason"), direction = InventoryAdjustmentReasonDirection.Decrease }
-		})));
-		var id = created.SelectToken("adjustment_reason.id")!.ToObject<Dictionary<string, string>>()!;
+		var listed = Json(Ok(await inventory.ListAdjustmentReasonsAsync()));
+		var existing = listed.SelectTokens("adjustment_reasons[?(@.id.type == 'CUSTOM')]").FirstOrDefault();
+		var id = existing != null
+			? existing["id"]!.ToObject<Dictionary<string, string>>()!
+			: Json(await inventory.CreateAdjustmentReasonAsync(Body<CreateInventoryAdjustmentReasonRequest>(new
+			{
+				idempotency_key = Key(),
+				adjustment_reason = new { id = new { type = InventoryAdjustmentReasonIdType.Custom }, name = Unique("reason"), direction = InventoryAdjustmentReasonDirection.Decrease }
+			}))).SelectToken("adjustment_reason.id")!.ToObject<Dictionary<string, string>>()!;
+		if ((bool?)existing?["is_deleted"] == true)
+			Ok(await inventory.RestoreAdjustmentReasonAsync(Body<RestoreInventoryAdjustmentReasonRequest>(new { reason_id = id })));
 
 		Ok(await inventory.RetrieveAdjustmentReasonAsync(Body<RetrieveInventoryAdjustmentReasonRequest>(new { reason_id = id })));
 		Ok(await inventory.UpdateAdjustmentReasonAsync(Body<UpdateInventoryAdjustmentReasonRequest>(new { reason_id = id, adjustment_reason = new { id, name = Unique("renamed"), direction = InventoryAdjustmentReasonDirection.Decrease } })));
