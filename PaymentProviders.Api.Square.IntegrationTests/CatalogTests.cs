@@ -103,7 +103,7 @@ public class CatalogTests : TestsBase
 	public async Task AdjustmentReason_IsCreatedChangedDeletedAndRestored()
 	{
 		var inventory = Client.Inventory;
-		var listed = Json(Ok(await inventory.ListAdjustmentReasonsAsync()));
+		var listed = Json(Ok(await inventory.ListAdjustmentReasonsAsync(new InventoryListAdjustmentReasonsOptions { IncludeDeleted = true })));
 		var existing = listed.SelectTokens("adjustment_reasons[?(@.id.type == 'CUSTOM')]").FirstOrDefault();
 		var request = Body<CreateInventoryAdjustmentReasonRequest>(new
 		{
